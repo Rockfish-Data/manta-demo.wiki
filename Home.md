@@ -1,4 +1,4 @@
-* [Instant Spike]
-* [Sustained Magnitude]
-* [Outage]
-* [Value Ramp]
+* [[Instant Spike]]
+* [[Sustained Magnitude]]
+* [[Outage]]
+* [[Value Ramp]]
