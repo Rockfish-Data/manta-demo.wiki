@@ -1,1 +1,4 @@
-Welcome to the manta-demo wiki!
+* [Instant Spike]
+* [Sustained Magnitude]
+* [Outage]
+* [Value Ramp]
