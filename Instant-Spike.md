@@ -1,8 +1,10 @@
-h1. Given Data Set
+# Given Data Set
 
 [Youtube Video Analytics](https://github.com/Rockfish-Data/experiments/blob/main/non_ml/data/youtube_video_analytics.csv)
 
-h1. Incident Configuration
+![views-original](https://github.com/user-attachments/assets/3e82ee74-b978-4b3b-b33d-732656509aa6)
+
+# Incident Configuration
 ```yaml
 type: instantaneous-spike-data
 configuration:
@@ -15,4 +17,5 @@ configuration:
   timestamp: '2020-08-10 16:06:34'
 ```
 
-h1. Output
+# Output
+![views-spike](https://github.com/user-attachments/assets/cf263eda-cff2-44c6-a4dc-6edc41ea30ce)
