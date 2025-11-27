@@ -21,3 +21,10 @@ configuration:
 # Output
 ![views-sustained after](https://github.com/user-attachments/assets/954eaada-ed8d-47ce-86a2-b8bfeae9fc90)
 
+## Questions and Answers
+| # | Coverage | Question | Expected Answer | SQL Query |
+|---|----------|----------|-----------------|-----------|
+| 1 | Full | Is the average likes for Science content between 17:00 and 22:00 on 2020-08-17 equal to 500.6? | Yes, the average likes for Science content during that specific time window equals 500.6. | `SELECT ABS((SELECT AVG(likes) FROM dataset WHERE genre = 'Science' AND timestamp BETWEEN '2020-08-17 17:00:00' AND '2020-08-17 22:00:00') - 500.6) < 0.001` |
+| 2 | Full | Check if Science genre had exactly 500.6 average likes last evening on August 17th 2020 | Yes, the Science genre had exactly 500.6 average likes during the evening hours of August 17th, 2020. | `SELECT ABS((SELECT AVG(likes) FROM dataset WHERE genre = 'Science' AND timestamp BETWEEN '2020-08-17 17:00:00' AND '2020-08-17 22:00:00') - 500.6) < 0.001` |
+| 3 | None | Is the mean likes for Technology content from mid-August 2020 precisely 500.6? | No, the mean likes for Technology content from that mid-August 2020 period is not precisely 500.6. | `SELECT ABS((SELECT AVG(likes) FROM dataset WHERE genre = 'Technology' AND timestamp BETWEEN '2020-08-15 06:34:41' AND '2020-08-16 11:47:20') - 500.6) < 0.001` |
+| 4 | None | Does the Technology genre have an average of 500.6 likes between August 15-16, 2020? | No, the Technology genre does not have an average of 500.6 likes during that time period. | `SELECT ABS((SELECT AVG(likes) FROM dataset WHERE genre = 'Technology' AND timestamp BETWEEN '2020-08-15 06:34:41' AND '2020-08-16 11:47:20') - 500.6) < 0.001` |
