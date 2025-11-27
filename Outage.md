@@ -21,3 +21,10 @@ configuration:
 # Output
 ![outage after](https://github.com/user-attachments/assets/9da47329-a08b-4abb-ad9b-78317fe094d6)
 
+## Questions and Aswers
+| # | Coverage | Question | Expected Answer | SQL Query |
+|---|----------|----------|-----------------|-----------|
+| 1 | Full | Did all datasets from david24@example.net have exactly 20 views between August 12-13, 2020? | Yes, all datasets created by david24@example.net had exactly 20 views during that time period. | `SELECT NOT EXISTS(SELECT 1 FROM dataset WHERE creatorEmail = 'david24@example.net' AND timestamp BETWEEN '2020-08-12 09:00:00' AND '2020-08-13 09:00:00' AND views != 20)` |
+| 2 | Full | Were there any view count anomalies for David's datasets around mid-August 2020? | No, there were no view count anomalies. All datasets had consistent view counts of exactly 20. | `SELECT NOT EXISTS(SELECT 1 FROM dataset WHERE creatorEmail = 'david24@example.net' AND timestamp BETWEEN '2020-08-12 09:00:00' AND '2020-08-13 09:00:00' AND views != 20)` |
+| 3 | None | Were there any datasets by xturner@example.com between August 10-11 that didn't get 20 views? | Yes, there were datasets by xturner@example.com between August 10-11, 2020 that had a different number of views than 20. | `SELECT NOT EXISTS(SELECT 1 FROM dataset WHERE creatorEmail = 'xturner@example.com' AND timestamp BETWEEN '2020-08-10 00:00:00' AND '2020-08-11 03:47:20' AND views != 20)` |
+| 4 | None | Check if xturner@example.com's data from early August 2020 all shows 20 views consistently | The data from xturner@example.com in early August 2020 does not consistently show 20 views - there are variations in the view counts. | `SELECT NOT EXISTS(SELECT 1 FROM dataset WHERE creatorEmail = 'xturner@example.com' AND timestamp BETWEEN '2020-08-10 00:00:00' AND '2020-08-11 03:47:20' AND views != 20)` |
