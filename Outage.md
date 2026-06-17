@@ -4,24 +4,49 @@
 
 ![outage before](https://github.com/user-attachments/assets/5abbff12-29da-4ef1-b3e0-31e138ee9850)
 
-# Incident Configuration
+# Scenario Configuration
+
+The scenarios SDK takes a flat config dict whose `type` discriminator selects the scenario shape. The `outage` scenario holds the measurement constant at `outage_value` (default `0.0`) over a time range.
+
+YAML (for use with [`incident-generator.py`](https://github.com/Rockfish-Data/manta-demo/blob/main/incident-generator.py)):
+
 ```yaml
-type: data-outage-data
-configuration:
-  absolute_magnitude: 20
-  impacted_measurement: views
-  impacted_metadata_predicate:
-  - column_name: creatorEmail
+type: outage
+measurement: views
+timestamp_column: timestamp
+filter:
+  - column: creatorEmail
     value: david24@example.net
-  timestamp_column: timestamp
-  start_timestamp: '2020-08-12 09:00:00'
-  end_timestamp: '2020-08-13 09:00:00'
+start_timestamp: "2020-08-12 09:00:00"
+end_timestamp: "2020-08-13 09:00:00"
+outage_value: 20
+```
+
+Python (direct SDK use):
+
+```python
+from rockfish.labs.scenarios import Client
+
+client = Client(conn)
+result = await client.inject(
+    source_dataset_id,
+    {
+        "type": "outage",
+        "measurement": "views",
+        "timestamp_column": "timestamp",
+        "filter": [{"column": "creatorEmail", "value": "david24@example.net"}],
+        "start_timestamp": "2020-08-12 09:00:00",
+        "end_timestamp": "2020-08-13 09:00:00",
+        "outage_value": 20,
+    },
+    generate_tests=True,
+)
 ```
 
 # Output
 ![outage after](https://github.com/user-attachments/assets/9da47329-a08b-4abb-ad9b-78317fe094d6)
 
-## Questions and Aswers
+## Questions and Answers
 | # | Coverage | Question | Expected Answer | SQL Query |
 |---|----------|----------|-----------------|-----------|
 | 1 | Full | Did all datasets from david24@example.net have exactly 20 views between August 12-13, 2020? | Yes, all datasets created by david24@example.net had exactly 20 views during that time period. | `SELECT NOT EXISTS(SELECT 1 FROM dataset WHERE creatorEmail = 'david24@example.net' AND timestamp BETWEEN '2020-08-12 09:00:00' AND '2020-08-13 09:00:00' AND views != 20)` |
