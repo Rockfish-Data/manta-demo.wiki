@@ -4,18 +4,43 @@
 
 ![views-sustained before](https://github.com/user-attachments/assets/8cfb8fe2-e963-4279-9bff-0c98120e8500)
 
-# Incident Configuration
+# Scenario Configuration
+
+The scenarios SDK takes a flat config dict whose `type` discriminator selects the scenario shape. The `shift` scenario applies an additive offset (`delta`) to the measurement over a time range.
+
+YAML (for use with [`incident-generator.py`](https://github.com/Rockfish-Data/manta-demo/blob/main/incident-generator.py)):
+
 ```yaml
-type: sustained-magnitude-change-data
-configuration:
-  delta_magnitude: 500
-  impacted_measurement: likes
-  impacted_metadata_predicate:
-  - column_name: genre
+type: shift
+measurement: likes
+timestamp_column: timestamp
+filter:
+  - column: genre
     value: Science
-  timestamp_column: timestamp
-  start_timestamp: '2020-08-17 17:00:00'
-  end_timestamp: '2020-08-17 22:00:00'
+start_timestamp: "2020-08-17 17:00:00"
+end_timestamp: "2020-08-17 22:00:00"
+delta: 500
+```
+
+Python (direct SDK use):
+
+```python
+from rockfish.labs.scenarios import Client
+
+client = Client(conn)
+result = await client.inject(
+    source_dataset_id,
+    {
+        "type": "shift",
+        "measurement": "likes",
+        "timestamp_column": "timestamp",
+        "filter": [{"column": "genre", "value": "Science"}],
+        "start_timestamp": "2020-08-17 17:00:00",
+        "end_timestamp": "2020-08-17 22:00:00",
+        "delta": 500,
+    },
+    generate_tests=True,
+)
 ```
 
 # Output
