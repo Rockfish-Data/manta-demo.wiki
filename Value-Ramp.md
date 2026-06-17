@@ -4,21 +4,50 @@
 
 ![ramp before](https://github.com/user-attachments/assets/62b851ed-da1a-4063-a920-57a73ef797a0)
 
-# Incident Configuration
+# Scenario Configuration
+
+The scenarios SDK takes a flat config dict whose `type` discriminator selects the scenario shape. The `ramp` scenario linearly interpolates the measurement from `start_value` at `start_timestamp` to `end_value` at `end_timestamp`.
+
+YAML (for use with [`incident-generator.py`](https://github.com/Rockfish-Data/manta-demo/blob/main/incident-generator.py)):
+
 ```yaml
-type: value-ramp-data
-configuration:
-  end_absolute_magnitude: 50
-  slope: 0.5
-  impacted_measurement: "comments"
-  impacted_metadata_predicate:
-    - column_name: "creatorEmail"
-      value: "david24@example.net"
-    - column_name: "genre"
-      value: "Technology"
-  timestamp_column: "timestamp"
-  start_timestamp: "2020-08-12 12:00:00"
-  end_timestamp: "2020-08-12 18:00:00"
+type: ramp
+measurement: comments
+timestamp_column: timestamp
+filter:
+  - column: creatorEmail
+    value: david24@example.net
+  - column: genre
+    value: Technology
+start_timestamp: "2020-08-12 12:00:00"
+end_timestamp: "2020-08-12 18:00:00"
+start_value: 44.0
+end_value: 50.0
+```
+
+Python (direct SDK use):
+
+```python
+from rockfish.labs.scenarios import Client
+
+client = Client(conn)
+result = await client.inject(
+    source_dataset_id,
+    {
+        "type": "ramp",
+        "measurement": "comments",
+        "timestamp_column": "timestamp",
+        "filter": [
+            {"column": "creatorEmail", "value": "david24@example.net"},
+            {"column": "genre", "value": "Technology"},
+        ],
+        "start_timestamp": "2020-08-12 12:00:00",
+        "end_timestamp": "2020-08-12 18:00:00",
+        "start_value": 44.0,
+        "end_value": 50.0,
+    },
+    generate_tests=True,
+)
 ```
 
 # Output
