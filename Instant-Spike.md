@@ -4,17 +4,41 @@
 
 ![views-original](https://github.com/user-attachments/assets/3e82ee74-b978-4b3b-b33d-732656509aa6)
 
-# Incident Configuration
+# Scenario Configuration
+
+The scenarios SDK takes a flat config dict whose `type` discriminator selects the scenario shape. The `spike` scenario inserts a single-timestamp value spike.
+
+YAML (for use with [`incident-generator.py`](https://github.com/Rockfish-Data/manta-demo/blob/main/incident-generator.py)):
+
 ```yaml
-type: instantaneous-spike-data
-configuration:
-  absolute_magnitude: 10000
-  impacted_measurement: views
-  impacted_metadata_predicate:
-  - column_name: genre
+type: spike
+measurement: views
+timestamp_column: timestamp
+filter:
+  - column: genre
     value: Comedy
-  timestamp_column: timestamp
-  timestamp: '2020-08-10 16:06:34'
+timestamp: "2020-08-10 16:06:34"
+magnitude: 10000
+```
+
+Python (direct SDK use):
+
+```python
+from rockfish.labs.scenarios import Client
+
+client = Client(conn)  # conn is an rf.Connection
+result = await client.inject(
+    source_dataset_id,
+    {
+        "type": "spike",
+        "measurement": "views",
+        "timestamp_column": "timestamp",
+        "filter": [{"column": "genre", "value": "Comedy"}],
+        "timestamp": "2020-08-10 16:06:34",
+        "magnitude": 10000,
+    },
+    generate_tests=True,
+)
 ```
 
 # Output
